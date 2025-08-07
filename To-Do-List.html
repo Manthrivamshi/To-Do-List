@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced To-Do List</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.20/dist/full.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-base-200 p-6">
+  <div class="container mx-auto max-w-2xl">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold">Advanced To-Do List</h1>
+      <button class="btn btn-sm btn-outline" onclick="toggleTheme()">Switch Theme</button>
+    </div>
+
+    <div class="flex gap-2 mb-4">
+      <input type="text" id="taskInput" placeholder="Enter task..." class="input input-bordered w-full" />
+      <input type="date" id="dueDate" class="input input-bordered" />
+      <button class="btn btn-primary" onclick="addOrUpdateTask()">Add</button>
+    </div>
+
+    <div class="flex justify-between mb-4">
+      <div class="flex gap-2">
+        <button class="btn btn-sm" onclick="filterTasks('all')">All</button>
+        <button class="btn btn-sm" onclick="filterTasks('completed')">Completed</button>
+        <button class="btn btn-sm" onclick="filterTasks('pending')">Pending</button>
+      </div>
+      <input type="text" id="searchInput" placeholder="Search..." class="input input-sm input-bordered" oninput="renderTasks()" />
+    </div>
+
+    <ul id="taskList" class="space-y-2"></ul>
+
+    <div class="mt-6 border-t pt-4">
+      <p id="stats" class="text-sm text-gray-500"></p>
+      <div class="mt-2 flex justify-between">
+        <button class="btn btn-sm btn-error" onclick="deleteAllTasks()">Delete All</button>
+        <button class="btn btn-sm" onclick="showShortcuts()">Keyboard Shortcuts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <dialog id="shortcutsModal" class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg">Keyboard Shortcuts</h3>
+      <ul class="py-4 text-sm space-y-1">
+        <li><b>Ctrl + Enter</b>: Add/Update Task</li>
+        <li><b>Ctrl + Shift + D</b>: Delete All Tasks</li>
+        <li><b>Ctrl + F</b>: Focus Search</li>
+        <li><b>Ctrl + T</b>: Toggle Theme</li>
+      </ul>
+      <div class="modal-action">
+        <button class="btn" onclick="shortcutsModal.close()">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="To-Do-List.js"></script>
+</body>
+</html>
